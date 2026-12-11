@@ -112,3 +112,41 @@ pub enum SignificandError {
     #[error("significand must be non-negative")]
     Negative,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Hairball, SignificandError};
+
+    #[test]
+    fn rejects_non_finite() {
+        assert_eq!(Hairball::try_new(f64::NAN, 0), Err(SignificandError::NotFinite));
+        assert_eq!(Hairball::try_new(f64::INFINITY, 0), Err(SignificandError::NotFinite));
+        assert_eq!(Hairball::try_new(f64::NEG_INFINITY, 0), Err(SignificandError::NotFinite));
+    }
+
+    #[test]
+    fn rejects_negative() {
+        assert_eq!(Hairball::try_new(-1.0, 0), Err(SignificandError::Negative));
+    }
+
+    #[test]
+    fn saturates_to_max() {
+        assert_eq!(Hairball::new(10.0, i64::MAX), Hairball::MAX);
+    }
+
+    #[test]
+    fn saturates_to_zero() {
+        assert_eq!(Hairball::new(0.1, i64::MIN), Hairball::ZERO);
+    }
+
+    #[test]
+    fn normalizes() {
+        let v = Hairball::new(10.0, 0);
+        assert_eq!(v.significand, 1.0);
+        assert_eq!(v.exponent, 1);
+
+        let v = Hairball::new(0.1, 0);
+        assert_eq!(v.significand, 1.0);
+        assert_eq!(v.exponent, -1);
+    }
+}
