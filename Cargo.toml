@@ -1,10 +1,10 @@
 [package]
-name = "hairball"
+name = "yarnball"
 version = "0.1.0"
 edition = "2024"
 description = "A floating-point number type with a huge exponent range for incremental games"
 license-file = "LICENSE"
-repository = "https://github.com/baguettege/hairball"
+repository = "https://github.com/baguettege/yarnball"
 readme = "README.md"
 keywords = ["bignum", "float", "game", "incremental"]
 categories = ["mathematics", "game-development"]

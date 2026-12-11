@@ -1,7 +1,7 @@
-use crate::Hairball;
+use crate::Yarnball;
 use std::cmp::Ordering;
 
-impl Ord for Hairball {
+impl Ord for Yarnball {
     fn cmp(&self, other: &Self) -> Ordering {
         match (self.significand == 0.0, other.significand == 0.0) {
             (true, true) => Ordering::Equal,
@@ -15,15 +15,15 @@ impl Ord for Hairball {
     }
 }
 
-impl PartialOrd for Hairball {
+impl PartialOrd for Yarnball {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
         Some(self.cmp(other))
     }
 }
 
-impl Eq for Hairball {}
+impl Eq for Yarnball {}
 
-impl PartialEq for Hairball {
+impl PartialEq for Yarnball {
     fn eq(&self, other: &Self) -> bool {
         self.cmp(other) == Ordering::Equal
     }

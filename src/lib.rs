@@ -8,12 +8,12 @@ mod cmp;
 /// [`significand`](Self::significand) is in `1.0..10.0`. Precision is that of
 /// an [`f64`] significand.
 #[derive(Debug, Clone, Copy)]
-pub struct Hairball {
+pub struct Yarnball {
     significand: f64,
     exponent: i64,
 }
 
-impl Hairball {
+impl Yarnball {
     /// The smallest value that can be represented, `0e0`.
     pub const ZERO: Self = Self {
         significand: 0.0,
@@ -101,7 +101,7 @@ impl Hairball {
     }
 }
 
-/// The error type returned by [`Hairball::try_new`] when given an invalid significand.
+/// The error type returned by [`Yarnball::try_new`] when given an invalid significand.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum SignificandError {
     /// The significand was not finite.
@@ -115,37 +115,37 @@ pub enum SignificandError {
 
 #[cfg(test)]
 mod tests {
-    use super::{Hairball, SignificandError};
+    use super::{Yarnball, SignificandError};
 
     #[test]
     fn rejects_non_finite() {
-        assert_eq!(Hairball::try_new(f64::NAN, 0), Err(SignificandError::NotFinite));
-        assert_eq!(Hairball::try_new(f64::INFINITY, 0), Err(SignificandError::NotFinite));
-        assert_eq!(Hairball::try_new(f64::NEG_INFINITY, 0), Err(SignificandError::NotFinite));
+        assert_eq!(Yarnball::try_new(f64::NAN, 0), Err(SignificandError::NotFinite));
+        assert_eq!(Yarnball::try_new(f64::INFINITY, 0), Err(SignificandError::NotFinite));
+        assert_eq!(Yarnball::try_new(f64::NEG_INFINITY, 0), Err(SignificandError::NotFinite));
     }
 
     #[test]
     fn rejects_negative() {
-        assert_eq!(Hairball::try_new(-1.0, 0), Err(SignificandError::Negative));
+        assert_eq!(Yarnball::try_new(-1.0, 0), Err(SignificandError::Negative));
     }
 
     #[test]
     fn saturates_to_max() {
-        assert_eq!(Hairball::new(10.0, i64::MAX), Hairball::MAX);
+        assert_eq!(Yarnball::new(10.0, i64::MAX), Yarnball::MAX);
     }
 
     #[test]
     fn saturates_to_zero() {
-        assert_eq!(Hairball::new(0.1, i64::MIN), Hairball::ZERO);
+        assert_eq!(Yarnball::new(0.1, i64::MIN), Yarnball::ZERO);
     }
 
     #[test]
     fn normalizes() {
-        let v = Hairball::new(10.0, 0);
+        let v = Yarnball::new(10.0, 0);
         assert_eq!(v.significand, 1.0);
         assert_eq!(v.exponent, 1);
 
-        let v = Hairball::new(0.1, 0);
+        let v = Yarnball::new(0.1, 0);
         assert_eq!(v.significand, 1.0);
         assert_eq!(v.exponent, -1);
     }
